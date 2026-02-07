@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Proposal for Minal</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffdde1;
+            background: linear-gradient(to right, #ee9ca7, #ffdde1);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            min-height: 120px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: bold;
+        }
+
+        #yes-btn {
+            background-color: #28a745;
+            color: white;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        #yes-btn:hover {
+            transform: scale(1.1);
+        }
+
+        #no-btn {
+            background-color: #dc3545;
+            color: white;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4);
+        }
+
+        #success-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 1s ease;
+        }
+
+        #success-screen h1 {
+            font-size: 2.8rem;
+            color: #d63384;
+            margin-bottom: 10px;
+        }
+
+        #success-screen img {
+            max-width: 90%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            margin-top: 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="question-box">
+        <h1>મિનલ સિતોલિયા, શું તમે મારા વેલેન્ટાઇન બનશો?</h1>
+        <div class="buttons">
+            <button id="yes-btn" onclick="acceptLove()">હા</button>
+            <button id="no-btn" onclick="moveButton()">ના</button>
+        </div>
+    </div>
+
+    <div id="success-screen">
+        <h1>સાચો જવાબ છે! ❤️</h1>
+        <img id="celebration-gif" src="https://i.pinimg.com/originals/36/25/06/362506cb9062a7dfe31229c441c035d3.gif" alt="Saath Crore GIF">
+    </div>
+
+    <audio id="victory-sound" src="7crore.mp3" loop></audio>
+
+    <script>
+        let clickCount = 0;
+        const noBtn = document.getElementById('no-btn');
+        const questionBox = document.getElementById('question-box');
+        const successScreen = document.getElementById('success-screen');
+        const audio = document.getElementById('victory-sound');
+        let currentScale = 1;
+
+        function moveButton() {
+            clickCount++;
+            
+            if (clickCount >= 5) {
+                noBtn.style.display = 'none';
+                return;
+            }
+            
+            currentScale -= 0.18;
+            noBtn.style.transform = `scale(${currentScale})`;
+            
+            noBtn.style.position = 'fixed'; 
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        }
+
+        function acceptLove() {
+            questionBox.style.display = 'none';
+            successScreen.style.display = 'flex';
+            
+            audio.volume = 1.0;
+            audio.play(); 
+        }
+    </script>
+</body>
+</html>
